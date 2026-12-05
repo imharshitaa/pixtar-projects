@@ -1,0 +1,140 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050711;
+}
+
+body {
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  color: #eef3ff;
+}
+
+#app {
+  position: relative;
+  isolation: isolate;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+.story {
+  position: absolute;
+  z-index: 2;
+  top: 7%;
+  left: 6%;
+  width: min(370px, 75vw);
+  pointer-events: none;
+}
+
+.eyebrow,
+.coordinates,
+.legend {
+  font-family: monospace;
+  letter-spacing: 0.16em;
+  font-size: 9px;
+  color: rgba(197, 214, 235, 0.48);
+}
+
+.eyebrow {
+  margin-bottom: 28px;
+}
+
+.story-content {
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.story-content h1 {
+  max-width: 360px;
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(24px, 3vw, 38px);
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+  color: #edf3ff;
+}
+
+.story-content p {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(203, 215, 238, 0.58);
+}
+
+#chapter.changing {
+  opacity: 0;
+  transform: translateY(7px);
+}
+
+.coordinates {
+  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 8px;
+}
+
+.coordinates span:last-child {
+  color: rgba(110, 220, 255, 0.72);
+  letter-spacing: 0.08em;
+}
+
+.legend {
+  position: absolute;
+  z-index: 2;
+  right: 6%;
+  bottom: 6%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #61e6ff;
+  box-shadow: 0 0 12px #61e6ff;
+}
+
+@media (max-width: 600px) {
+  .story {
+    top: 5%;
+    left: 6%;
+  }
+
+  .eyebrow {
+    margin-bottom: 15px;
+  }
+
+  .story-content h1 {
+    font-size: 25px;
+  }
+
+  .coordinates {
+    margin-top: 15px;
+  }
+
+  .legend {
+    right: 6%;
+    bottom: 4%;
+    font-size: 7px;
+  }
+}
